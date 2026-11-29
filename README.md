@@ -15,11 +15,11 @@ plugin, with Cap as the provider.
 1. The browser loads the Cap `<cap-widget>` web component and it solves the
    proof-of-work challenge automatically in Web Workers. The widget fires a
    `solve` event that carries a single-use token.
-2. When the visitor submits the sign up (or requests a login code), the token
-   is POSTed to `/cap-captcha/create` and stored in the server-side session for
-   2 minutes.
-3. When Discourse creates the account (or emails the login code), the backend
-   verifies the token server-side:
+2. Every solved token is POSTed to `/cap-captcha/create` and stored in the
+   server-side session (15 minute TTL, refreshed on each re-solve). Form
+   submissions deposit their token again right before the form's own request.
+3. When a gated action runs, the backend consumes the session token and
+   verifies it server-side:
    `POST {cap_captcha_server_url}/{site_key}/siteverify` with JSON
    `{"secret": ..., "response": token}`. The secret key is never exposed to
    browsers.
@@ -31,6 +31,25 @@ Captcha is enforced on:
 - **Login code requests** (`SessionController#create_login_code`) — the
   "email me a login code" flow, so bots cannot use it to send mail to arbitrary
   addresses.
+- **External/social logins** (`Users::OmniauthCallbacksController#complete`) —
+  Google, GitHub, and every other OAuth provider. The widget is rendered next
+  to the social login buttons and its token must already be in the session when
+  the provider callback arrives. Association requests made by logged-in users
+  are never challenged.
+- **Password resets** (`SessionController#forgot_password`) — the forgot
+  password / reset code email is only sent after verification; resending to the
+  same address reuses that solve.
+
+Classic username + password login is deliberately not gated, matching the
+built-in `discourse-captcha` plugin.
+
+The widget is rendered:
+
+- next to the social login buttons (`after-login-buttons` outlet),
+- after the user fields on the create account form
+  (`create-account-after-user-fields` outlet),
+- in the email step of the code login form, which also serves the password
+  reset flow (`code-login-email-step-fields` outlet).
 
 ## Requirements
 

@@ -9,13 +9,13 @@ RSpec.describe CapCaptcha::CaptchaController do
   end
 
   describe "POST /cap-captcha/create" do
-    it "stores token in server session with a 2 minute TTL" do
+    it "stores token in server session with a 15 minute TTL" do
       post "/cap-captcha/create.json", params: { token: "site-key:id:secret" }
 
       expect(response.status).to eq(200)
       expect(response.parsed_body["success"]).to eq("OK")
       expect(server_session[CapCaptcha::SESSION_TOKEN_KEY]).to eq("site-key:id:secret")
-      expect(server_session.ttl(CapCaptcha::SESSION_TOKEN_KEY)).to be_between(1, 120)
+      expect(server_session.ttl(CapCaptcha::SESSION_TOKEN_KEY)).to be_between(1, 900)
     end
 
     it "returns 400 when the token is missing" do

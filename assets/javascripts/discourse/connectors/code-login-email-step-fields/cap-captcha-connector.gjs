@@ -3,9 +3,10 @@ import { service } from "@ember/service";
 import CapCaptcha from "../../components/cap-captcha.gjs";
 
 export default class CapCaptchaFieldsConnector extends Component {
-  // Invitations and password resets are never challenged.
+  // Invitations carry their own proof of trust and are never challenged;
+  // login codes and password resets are.
   static shouldRender(args) {
-    return !["invite", "password-reset"].includes(args.context);
+    return args.context !== "invite";
   }
 
   @service siteSettings;

@@ -1,6 +1,7 @@
 import Component from "@glimmer/component";
 import { service } from "@ember/service";
 import { modifier as modifierFn } from "ember-modifier";
+import { ajax } from "discourse/lib/ajax";
 import { bind } from "discourse/lib/decorators";
 import loadScript from "discourse/lib/load-script";
 import DAsyncContent from "discourse/ui-kit/d-async-content";
@@ -75,6 +76,26 @@ export default class CapCaptcha extends Component {
     }
   }
 
+  // Gated flows that complete without a form submission (social logins,
+  // password reset) rely on the token already being in the server session,
+  // so every solve is deposited right away.
+  @bind
+  async depositToken(token) {
+    if (!token) {
+      return;
+    }
+
+    try {
+      await ajax("/cap-captcha/create.json", {
+        data: { token },
+        type: "POST",
+      });
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.warn("Cap captcha token deposit failed:", error);
+    }
+  }
+
   @bind
   async loadWidgetScript() {
     if (customElements.get("cap-widget") || !this.configured) {
@@ -121,7 +142,9 @@ export default class CapCaptcha extends Component {
     this.applyWidgetLocale(widget);
 
     const onSolve = (event) => {
-      this.capCaptchaService.setToken(event.detail?.token);
+      const token = event.detail?.token;
+      this.capCaptchaService.setToken(token);
+      this.depositToken(token);
     };
     const onReset = () => {
       this.capCaptchaService.setToken(null);
