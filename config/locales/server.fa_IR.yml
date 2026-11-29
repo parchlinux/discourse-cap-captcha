@@ -1,0 +1,20 @@
+fa_IR:
+  cap_captcha:
+    captcha_verification_failed: "تأیید کپچا ناموفق بود"
+    captcha_not_configured: "کپچای Cap فعال است اما به‌درستی پیکربندی نشده است. لطفاً با مدیر سایت تماس بگیرید."
+
+  dashboard:
+    problem:
+      cap_configuration: "مشکلی در پیکربندی کپچای Cap وجود دارد: `site_key`، `secret_key` یا `server_url` را بررسی کنید"
+
+  admin:
+    site_settings:
+      categories:
+        cap_captcha: "کپچای Cap"
+
+  site_settings:
+    cap_captcha_enabled: "فعال‌سازی کپچای Cap برای ثبت‌نام کاربران جدید و کدهای ورود."
+    cap_captcha_site_key: "Site Key از داشبورد سرور Cap شما."
+    cap_captcha_secret_key: "Secret Key از داشبورد سرور Cap شما. این کلید هرگز به مرورگر فرستاده نمی‌شود."
+    cap_captcha_server_url: "آدرس پایه سرور Cap شما (نمونهٔ capd)، بدون اسلش انتهایی."
+    cap_captcha_widget_url: "آدرس کامل فایل اسکریپت ویجت Cap. خالی بگذارید تا از سرور Cap خودتان بارگذاری شود (/assets/widget.js) که نیازمند فعال‌سازی سرویس فایل‌های ویجت در داشبورد Cap است."

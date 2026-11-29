@@ -1,0 +1,18 @@
+.cap-captcha-container {
+  margin: 0.5em 0;
+
+  cap-widget {
+    display: inline-block;
+    // Inherit the Discourse theme so the widget follows light/dark modes.
+    --cap-background: var(--secondary);
+    --cap-color: var(--primary);
+    --cap-border-color: var(--primary-low);
+    --cap-spinner-color: var(--primary);
+    --cap-spinner-background-color: var(--primary-low-mid);
+    --cap-font: var(--font-family);
+  }
+}
+
+.cap-captcha-loading {
+  color: var(--primary-medium);
+}

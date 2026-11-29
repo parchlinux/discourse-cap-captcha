@@ -1,0 +1,27 @@
+en:
+  js:
+    cap_captcha:
+      title: "Cap Captcha"
+      missing_token: "Please complete the captcha challenge."
+      verification_failed: "Captcha verification failed. Please try again."
+      contact_system_administrator: "There has been a problem loading the captcha. If this problem persists please contact a system administrator."
+      widget:
+        initial_state: "Verify you're human"
+        verifying_label: "Verifying..."
+        solved_label: "You're a human"
+        error_label: "Error. Try again."
+        required_label: "Please verify you're human"
+        troubleshooting_label: "Troubleshoot"
+        csp_error_label: "Blocked by this page"
+        wasm_disabled: "Enable WASM for significantly faster solving"
+        group_aria_label: "Cap verification"
+        verify_aria_label: "Click to verify you're a human"
+        verifying_aria_label: "Verifying you're a human, please wait"
+        verified_aria_label: "We have verified you're a human, you may now continue"
+        error_aria_label: "An error occurred, please try again"
+
+  admin_js:
+    admin:
+      site_settings:
+        categories:
+          cap_captcha: "Cap Captcha"

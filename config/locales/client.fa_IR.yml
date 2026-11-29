@@ -1,0 +1,27 @@
+fa_IR:
+  js:
+    cap_captcha:
+      title: "کپچای Cap"
+      missing_token: "لطفاً کپچا را کامل کنید."
+      verification_failed: "تأیید کپچا ناموفق بود. لطفاً دوباره تلاش کنید."
+      contact_system_administrator: "در بارگذاری کپچا مشکلی پیش آمده است. اگر این مشکل ادامه پیدا کرد با مدیر سایت تماس بگیرید."
+      widget:
+        initial_state: "بررسی کنید که انسان هستید"
+        verifying_label: "در حال بررسی…"
+        solved_label: "شما انسان هستید"
+        error_label: "خطا. دوباره تلاش کنید."
+        required_label: "لطفاً بررسی کنید که انسان هستید"
+        troubleshooting_label: "عیب‌یابی"
+        csp_error_label: "مسدودشده توسط این صفحه"
+        wasm_disabled: "برای حل بسیار سریع‌تر WASM را فعال کنید"
+        group_aria_label: "بررسی Cap"
+        verify_aria_label: "برای تأیید انسان بودن کلیک کنید"
+        verifying_aria_label: "در حال بررسی انسان بودن، لطفاً صبر کنید"
+        verified_aria_label: "انسان بودن شما تأیید شد، اکنون می‌توانید ادامه دهید"
+        error_aria_label: "خطایی رخ داد، لطفاً دوباره تلاش کنید"
+
+  admin_js:
+    admin:
+      site_settings:
+        categories:
+          cap_captcha: "کپچای Cap"

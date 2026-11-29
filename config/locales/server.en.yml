@@ -1,0 +1,20 @@
+en:
+  cap_captcha:
+    captcha_verification_failed: "Captcha verification failed"
+    captcha_not_configured: "Cap captcha is enabled but not properly configured. Please contact the site administrator."
+
+  dashboard:
+    problem:
+      cap_configuration: "There is a problem with your Cap captcha `site_key`, `secret_key` or `server_url` configuration"
+
+  admin:
+    site_settings:
+      categories:
+        cap_captcha: "Cap Captcha"
+
+  site_settings:
+    cap_captcha_enabled: "Enable Cap captcha verification for new user registrations and login codes."
+    cap_captcha_site_key: "Site key from your Cap server dashboard (Cap → API and site keys)."
+    cap_captcha_secret_key: "Secret key from your Cap server dashboard. Never shared with browsers."
+    cap_captcha_server_url: "Base URL of your Cap server (capd instance), without a trailing slash."
+    cap_captcha_widget_url: "Full URL of the Cap widget script. Leave empty to load it from your Cap server (/assets/widget.js), which requires enabling the widget asset server in the Cap dashboard."

@@ -1,0 +1,17 @@
+cap_captcha:
+  cap_captcha_enabled:
+    default: false
+    client: true
+  cap_captcha_site_key:
+    default: ""
+    client: true
+  cap_captcha_secret_key:
+    default: ""
+    client: false
+    secret: true
+  cap_captcha_server_url:
+    default: "https://cap.parchlinux.com"
+    client: true
+  cap_captcha_widget_url:
+    default: ""
+    client: true
